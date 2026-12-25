@@ -12,11 +12,11 @@ const posts = await Promise.all(entries.map(async post => ({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Field notes</title>
+    <title>Shree Maa Durga Blog</title>
   </head>
   <body>
     <main>
-      <h1>Field notes</h1>
+      <h1>Shree Maa Durga Blog</h1>
       {posts.map(({ id, data, Content }) => (
         <article id={id}>
           <h2><a href={'#' + id}>{data.title}</a></h2>
