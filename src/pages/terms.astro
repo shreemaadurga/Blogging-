@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CONTACT_EMAIL, SITE_TITLE, SITE_URL } from '../utils/blog';
+
+const canonicalURL = `${SITE_URL}/terms`;
+const pageDescription =
+  'Terms and Conditions governing access to and use of Shree Maa Durga Blog articles, resources, and services.';
+---
+
+<BaseLayout
+  title={`Terms & Conditions — ${SITE_TITLE}`}
+  description={pageDescription}
+  canonicalURL={canonicalURL}
+  type="website"
+>
+  <section class="border-b border-hairline bg-limestone/45 py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <p class="text-xs font-semibold tracking-wider text-saffron uppercase">
+        Legal &amp; Usage Guidelines
+      </p>
+      <h1 class="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        Terms &amp; Conditions
+      </h1>
+      <p class="mt-3 text-sm text-stone-muted">
+        Last updated: December 25, 2026 &middot; {SITE_TITLE}
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+    <div class="article-prose">
+      <p>
+        Welcome to <strong>{SITE_TITLE}</strong> (<a href={SITE_URL}>https://blog.shreemaadurga.online</a>). By accessing and reading this website, you agree to comply with and be bound by the following Terms and Conditions. If you disagree with any part of these terms, please refrain from using our website.
+      </p>
+
+      <h2>1. Intellectual Property &amp; Content Use</h2>
+      <p>
+        Unless otherwise stated, {SITE_TITLE} and its authors own the intellectual property rights for original editorial articles, structure, and design published on this site. You may read, share links to, and quote brief excerpts with clear attribution and a link back to the original article. Republishing entire articles commercially without prior written permission is prohibited.
+      </p>
+
+      <h2>2. Acceptable Use</h2>
+      <p>When interacting with {SITE_TITLE}, you agree not to:</p>
+      <ul>
+        <li>Use the website in any unlawful, harmful, or fraudulent manner.</li>
+        <li>Attempt to disrupt, scrape aggressively, or interfere with the site's availability or security.</li>
+        <li>Misrepresent content from this site as official medical, legal, or financial advice.</li>
+      </ul>
+
+      <h2>3. External Links &amp; Third-Party Services</h2>
+      <p>
+        Our articles may include links to external websites or third-party resources for reference. We do not control the content, privacy practices, or accuracy of external websites and assume no responsibility for them.
+      </p>
+
+      <h2>4. Advertising &amp; Sponsored Placements</h2>
+      <p>
+        This site may display advertisements served by Google AdSense or approved advertising partners to support ongoing publication and hosting costs. Advertisements are clearly separate from our editorial content.
+      </p>
+
+      <h2>5. Limitation of Liability</h2>
+      <p>
+        All content on {SITE_TITLE} is provided on an &ldquo;as-is&rdquo; and &ldquo;as-available&rdquo; basis. Under no circumstances shall {SITE_TITLE} or its contributors be liable for any direct, indirect, or incidental damages resulting from the use or inability to use the information provided on this website.
+      </p>
+
+      <h2>6. Revisions to Terms</h2>
+      <p>
+        We may revise these Terms &amp; Conditions at any time without prior notice. Continued use of {SITE_TITLE} following any updates indicates your acceptance of the revised terms.
+      </p>
+
+      <h2>7. Contact Information</h2>
+      <p>
+        Questions regarding these Terms &amp; Conditions may be directed to{' '}
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or submitted via our{' '}
+        <a href="/contact">Contact page</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

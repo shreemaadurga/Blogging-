@@ -1,0 +1,71 @@
+---
+import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_TITLE } from '../utils/blog';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="mt-auto border-t border-hairline bg-limestone/65">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <!-- Column 1 & 2: Site Summary -->
+      <div class="lg:col-span-2">
+        <a href="/" class="font-display text-xl font-semibold text-ink hover:text-maroon">
+          {SITE_TITLE}
+        </a>
+        <p class="mt-3 max-w-md text-sm leading-relaxed text-stone-muted">
+          {SITE_DESCRIPTION}
+        </p>
+        <p class="mt-4 text-sm text-stone-muted">
+          Editorial contact:{' '}
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            class="font-medium text-maroon underline decoration-hairline underline-offset-4 hover:text-saffron"
+          >
+            {CONTACT_EMAIL}
+          </a>
+        </p>
+      </div>
+
+      <!-- Column 3: Quick Links -->
+      <div>
+        <h2 class="font-sans text-sm font-semibold text-ink">Quick Links</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li>
+            <a href="/" class="text-stone-muted hover:text-maroon">Home</a>
+          </li>
+          <li>
+            <a href="/about" class="text-stone-muted hover:text-maroon">About</a>
+          </li>
+          <li>
+            <a href="/contact" class="text-stone-muted hover:text-maroon">Contact</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Legal & Policies -->
+      <div>
+        <h2 class="font-sans text-sm font-semibold text-ink">Legal &amp; Trust</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li>
+            <a href="/privacy-policy" class="text-stone-muted hover:text-maroon">Privacy Policy</a>
+          </li>
+          <li>
+            <a href="/terms" class="text-stone-muted hover:text-maroon">Terms &amp; Conditions</a>
+          </li>
+          <li>
+            <a href="/disclaimer" class="text-stone-muted hover:text-maroon">Disclaimer</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-start justify-between gap-4 border-t border-hairline pt-6 text-xs text-stone-muted sm:flex-row sm:items-center">
+      <p>&copy; {currentYear} {SITE_TITLE}. All rights reserved.</p>
+      <p>
+        <a href="https://blog.shreemaadurga.online" class="hover:text-maroon">
+          blog.shreemaadurga.online
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

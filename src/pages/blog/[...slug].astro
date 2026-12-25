@@ -1,0 +1,292 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import fallbackCover from '../../assets/images/article_fallback_cover_1798197878331.jpg';
+import {
+  SITE_TITLE,
+  SITE_URL,
+  calculateReadingTime,
+  formatPostDate,
+  getExcerpt,
+  getPostSlug,
+} from '../../utils/blog';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('blog');
+  entries.sort(
+    (a, b) =>
+      b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id)
+  );
+
+  return entries.map((entry) => {
+    const slug = getPostSlug(entry);
+    const relatedPosts = entries
+      .filter((candidate) => candidate.id !== entry.id)
+      .slice(0, 3);
+
+    return {
+      params: { slug },
+      props: { entry, relatedPosts },
+    };
+  });
+}
+
+const { entry, relatedPosts } = Astro.props;
+const { Content } = await render(entry);
+
+const slug = getPostSlug(entry);
+const siteBase = Astro.site ?? new URL(SITE_URL);
+const canonicalURL = new URL(`/blog/${slug}`, siteBase).href;
+
+const formattedDate = formatPostDate(entry.data.date);
+const readingTime = calculateReadingTime(entry.body);
+const metaDescription = getExcerpt(entry, 160);
+const coverImage = entry.data.cover ?? fallbackCover;
+
+const optimizedOgImage = await getImage({
+  src: coverImage,
+  width: 1200,
+  format: 'jpeg',
+});
+const absoluteImageUrl = new URL(optimizedOgImage.src, siteBase).href;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: entry.data.title,
+  description: metaDescription,
+  image: [absoluteImageUrl],
+  datePublished: entry.data.date.toISOString(),
+  dateModified: entry.data.date.toISOString(),
+  author: entry.data.author
+    ? {
+        '@type': 'Person',
+        name: entry.data.author,
+      }
+    : {
+        '@type': 'Organization',
+        name: SITE_TITLE,
+        url: SITE_URL,
+      },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_TITLE,
+    url: SITE_URL,
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalURL,
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: new URL('/', siteBase).href,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Blog',
+      item: new URL('/#articles', siteBase).href,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: entry.data.title,
+      item: canonicalURL,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${entry.data.title} — ${SITE_TITLE}`}
+  description={metaDescription}
+  image={coverImage}
+  canonicalURL={canonicalURL}
+  type="article"
+  publishedTime={entry.data.date}
+  author={entry.data.author}
+>
+  <Fragment slot="head">
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(articleSchema)}
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(breadcrumbSchema)}
+    />
+  </Fragment>
+
+  <article class="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="Breadcrumb" class="mb-6 text-xs sm:text-sm text-stone-muted">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li>
+          <a href="/" class="hover:text-maroon">Home</a>
+        </li>
+        <li aria-hidden="true">&gt;</li>
+        <li>
+          <a href="/#articles" class="hover:text-maroon">Blog</a>
+        </li>
+        <li aria-hidden="true">&gt;</li>
+        <li class="font-medium text-ink truncate max-w-[240px] sm:max-w-md" aria-current="page">
+          {entry.data.title}
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Article Header -->
+    <header>
+      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-stone-muted">
+        <time datetime={entry.data.date.toISOString().slice(0, 10)}>
+          {formattedDate}
+        </time>
+        {entry.data.author && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span>By {entry.data.author}</span>
+          </>
+        )}
+        <span aria-hidden="true">·</span>
+        <span>{readingTime}</span>
+      </div>
+
+      <h1 class="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.14]">
+        {entry.data.title}
+      </h1>
+
+      {entry.data.description && (
+        <p class="mt-4 text-lg leading-relaxed text-stone-muted">
+          {entry.data.description}
+        </p>
+      )}
+    </header>
+
+    <!-- Optional AdSense Slot: Below Article Title (hidden until activated) -->
+    <AdSlot slotId="ARTICLE_TOP_SLOT_ID" format="auto" />
+
+    <!-- Featured Cover Image -->
+    <figure class="my-8 overflow-hidden rounded-xl border border-hairline bg-limestone">
+      <Image
+        src={coverImage}
+        alt={entry.data.title}
+        width={1080}
+        loading="eager"
+        class="h-auto w-full object-cover"
+      />
+    </figure>
+
+    <!-- Main Article Content -->
+    <div class="article-prose">
+      <Content />
+    </div>
+
+    <!-- Optional AdSense Slot: End of Article (hidden until activated) -->
+    <AdSlot slotId="ARTICLE_BOTTOM_SLOT_ID" format="auto" />
+
+    <!-- Social Share Buttons -->
+    <ShareButtons title={entry.data.title} url={canonicalURL} />
+  </article>
+
+  <!-- Related Posts Section -->
+  <section aria-label="Related Articles" class="border-t border-hairline bg-limestone/45 py-12 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="font-display text-2xl font-semibold text-ink">
+          {relatedPosts.length > 0 ? 'More Recent Articles' : 'Continue Exploring'}
+        </h2>
+        <a href="/#articles" class="text-sm font-semibold text-maroon hover:text-saffron whitespace-nowrap">
+          All Articles &rarr;
+        </a>
+      </div>
+
+      {relatedPosts.length > 0 ? (
+        <div class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {relatedPosts.map((related) => {
+            const relSlug = getPostSlug(related);
+            const relCover = related.data.cover ?? fallbackCover;
+            return (
+              <article class="group flex flex-col overflow-hidden rounded-xl border border-hairline bg-white hover:border-maroon/40">
+                <a
+                  href={`/blog/${relSlug}`}
+                  class="block aspect-[16/10] overflow-hidden bg-limestone"
+                  tabindex="-1"
+                  aria-hidden="true"
+                >
+                  <Image
+                    src={relCover}
+                    alt={related.data.title}
+                    width={640}
+                    height={400}
+                    class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                </a>
+                <div class="flex flex-1 flex-col p-5">
+                  <div class="flex flex-wrap items-center gap-x-2 text-xs text-stone-muted">
+                    <time datetime={related.data.date.toISOString().slice(0, 10)}>
+                      {formatPostDate(related.data.date)}
+                    </time>
+                    <span aria-hidden="true">·</span>
+                    <span>{calculateReadingTime(related.body)}</span>
+                  </div>
+                  <h3 class="mt-2 font-display text-lg font-semibold leading-snug text-ink">
+                    <a href={`/blog/${relSlug}`} class="hover:text-maroon">
+                      {related.data.title}
+                    </a>
+                  </h3>
+                  <p class="mt-2 flex-1 text-sm leading-relaxed text-stone-muted">
+                    {getExcerpt(related, 120)}
+                  </p>
+                  <div class="mt-4">
+                    <a
+                      href={`/blog/${relSlug}`}
+                      class="inline-flex items-center text-sm font-semibold text-maroon hover:text-saffron"
+                    >
+                      Read Full Article &rarr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      ) : (
+        <div class="mt-6 rounded-xl border border-hairline bg-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+          <div>
+            <h3 class="font-display text-lg font-semibold text-ink">
+              Learn about Shree Maa Durga Blog
+            </h3>
+            <p class="mt-1 text-sm text-stone-muted">
+              More devotional guides, festival reflections, and cultural articles are published regularly.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a
+              href="/about"
+              class="inline-flex min-h-[42px] items-center justify-center rounded-lg border border-hairline bg-cream px-4 py-2 text-sm font-medium text-ink hover:border-maroon hover:text-maroon"
+            >
+              About Us
+            </a>
+            <a
+              href="/contact"
+              class="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-maroon px-4 py-2 text-sm font-medium text-cream hover:bg-maroon-dark"
+            >
+              Contact Us
+            </a>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

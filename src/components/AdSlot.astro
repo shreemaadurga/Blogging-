@@ -1,0 +1,45 @@
+---
+/**
+ * Optional Google AdSense AdSlot Component
+ * ----------------------------------------
+ * Remains hidden with zero layout shift until `active={true}` is set
+ * and your AdSense publisher client ID (`ca-pub-XXXXXXXXXXXXXXXX`)
+ * is enabled in `src/layouts/BaseLayout.astro`.
+ */
+export interface Props {
+  slotId?: string;
+  format?: 'auto' | 'fluid' | 'rectangle';
+  label?: string;
+  active?: boolean;
+}
+
+const {
+  slotId = '0000000000',
+  format = 'auto',
+  label = 'Advertisement',
+  active = false,
+} = Astro.props;
+---
+
+{active ? (
+  <aside
+    aria-label={label}
+    class="my-8 min-h-[100px] w-full overflow-hidden rounded-lg border border-hairline bg-limestone/40 px-3 py-3 text-center"
+  >
+    <p class="mb-2 text-[11px] font-medium text-stone-muted">{label}</p>
+    <!-- Replace data-ad-client with your ca-pub-XXXXXXXXXXXXXXXX ID when activating -->
+    <ins
+      class="adsbygoogle block"
+      style="display:block"
+      data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+      data-ad-slot={slotId}
+      data-ad-format={format}
+      data-full-width-responsive="true"
+    ></ins>
+    <script is:inline>
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </aside>
+) : (
+  <div class="hidden" aria-hidden="true" data-ad-slot-placeholder={slotId}></div>
+)}

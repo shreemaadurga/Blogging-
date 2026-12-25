@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", "Noto Serif Devanagari", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+
+  --color-cream: #FBF8F3;
+  --color-limestone: #F3EDE2;
+  --color-ink: #1F1A17;
+  --color-stone-muted: #5E534B;
+  --color-hairline: #E5DDD0;
+  --color-maroon: #7F1D1D;
+  --color-maroon-dark: #631515;
+  --color-saffron: #B45309;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  a, button {
+    transition-property: color, background-color, border-color, opacity, transform;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-maroon);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Long-form Editorial Article Prose */
+.article-prose {
+  color: #26201C;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+@media (min-width: 768px) {
+  .article-prose {
+    font-size: 1.125rem;
+    line-height: 1.82;
+  }
+}
+
+.article-prose > * + * {
+  margin-top: 1.4rem;
+}
+
+.article-prose h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  margin-top: 2.5rem;
+  margin-bottom: 0.85rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.article-prose h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-ink);
+  margin-top: 2rem;
+  margin-bottom: 0.65rem;
+}
+
+.article-prose h4 {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin-top: 1.5rem;
+}
+
+.article-prose p {
+  margin-top: 1.25rem;
+}
+
+.article-prose a {
+  color: var(--color-maroon);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.article-prose a:hover {
+  color: var(--color-saffron);
+}
+
+.article-prose ul,
+.article-prose ol {
+  padding-left: 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.article-prose ul {
+  list-style-type: disc;
+}
+
+.article-prose ol {
+  list-style-type: decimal;
+}
+
+.article-prose li + li {
+  margin-top: 0.5rem;
+}
+
+.article-prose strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.article-prose blockquote {
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--color-limestone);
+  border-top: 1px solid #D8CCBA;
+  border-bottom: 1px solid #D8CCBA;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  color: #312822;
+}
+
+.article-prose hr {
+  border: 0;
+  border-top: 1px solid var(--color-hairline);
+  margin: 2.5rem 0;
+}
+
+.article-prose img {
+  border-radius: 0.75rem;
+  margin: 2rem auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.article-prose pre {
+  background-color: #241E1A;
+  color: #FBF8F3;
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.article-prose code {
+  font-size: 0.9em;
+  background-color: var(--color-limestone);
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.25rem;
+}
+
+.article-prose pre code {
+  background-color: transparent;
+  padding: 0;
+}
+
+.article-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  font-size: 0.95rem;
+}
+
+.article-prose th,
+.article-prose td {
+  border-bottom: 1px solid var(--color-hairline);
+  padding: 0.75rem 0.75rem;
+  text-align: left;
+}
+
+.article-prose th {
+  font-weight: 600;
+  color: var(--color-ink);
+  border-bottom-color: #CFC3B1;
+}

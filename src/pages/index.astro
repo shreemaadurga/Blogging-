@@ -1,44 +1,194 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import heroImage from '../assets/images/shree_durga_og_banner_1798197879227.jpg';
+import fallbackCover from '../assets/images/article_fallback_cover_1798197878331.jpg';
+import {
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  SITE_URL,
+  calculateReadingTime,
+  formatPostDate,
+  getExcerpt,
+  getPostSlug,
+} from '../utils/blog';
+
 const entries = await getCollection('blog');
-entries.sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id));
-const posts = await Promise.all(entries.map(async post => ({
-  ...post, ...await render(post)
-})));
+entries.sort(
+  (a, b) =>
+    b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id)
+);
+
+const posts = entries.map((entry) => ({
+  entry,
+  slug: getPostSlug(entry),
+  formattedDate: formatPostDate(entry.data.date),
+  readingTime: calculateReadingTime(entry.body),
+  excerpt: getExcerpt(entry),
+}));
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_TITLE,
+  url: SITE_URL,
+  description: SITE_DESCRIPTION,
+  inLanguage: ['en', 'hi'],
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_TITLE,
+    url: SITE_URL,
+  },
+};
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Shree Maa Durga Blog</title>
-  </head>
-  <body>
-    <main>
-      <h1>Shree Maa Durga Blog</h1>
-      {posts.map(({ id, data, Content }) => (
-        <article id={id}>
-          <h2><a href={'#' + id}>{data.title}</a></h2>
-          <small>
-            <time datetime={data.date.toISOString().slice(0, 10)}>
-              {data.date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}
-            </time>
-            {data.author && ' · ' + data.author}
-          </small>
-          {data.description && <p><em>{data.description}</em></p>}
-          {data.cover && <Image src={data.cover} alt="" width={960} />}
-          <Content />
-        </article>
-      ))}
-    </main>
-  </body>
-</html>
-<style>
-  body { color: #203330; background: #fffefa; font: 1.15rem/1.6 Georgia, serif; margin: 0 auto; max-width: 42rem; padding: 3rem 1.5rem; }
-  h1, small { font: 600 .8rem/1.5 system-ui; letter-spacing: .1em; text-transform: uppercase; }
-  h2 { font: 500 clamp(2.25rem, 7vw, 4rem)/1.05 Georgia, serif; letter-spacing: -.045em; margin: 1rem 0; }
-  article { margin: 2rem 0 5rem; padding-top: 1.25rem; border-top: 1px solid #c9cfca; }
-  a { color: inherit; text-decoration: none; }
-  img { width: 100%; height: auto; border-radius: .5rem; }
-</style>
+
+<BaseLayout
+  title={`${SITE_TITLE} — Devotional Stories, Navratri Wisdom & Cultural Reflections`}
+  description={SITE_DESCRIPTION}
+  canonicalURL={SITE_URL}
+  type="website"
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(websiteSchema)}
+  />
+
+  <!-- Compact Editorial Hero Banner -->
+  <section class="border-b border-hairline bg-limestone/45">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
+        <div class="flex flex-col justify-center lg:col-span-7">
+          <p class="text-xs font-semibold tracking-wider text-saffron uppercase">
+            Spiritual &amp; Cultural Journal
+          </p>
+          <h1 class="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-5xl lg:leading-[1.12]">
+            Shree Maa Durga Blog
+          </h1>
+          <p class="mt-4 max-w-xl text-base leading-relaxed text-stone-muted sm:text-lg">
+            Thoughtful reflections on Maa Durga devotion, sacred Navratri traditions, aarti meanings, and timeless spiritual wisdom written for modern readers in Hindi and English.
+          </p>
+          <div class="mt-6 flex flex-wrap items-center gap-4">
+            <a
+              href="#articles"
+              class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-maroon px-5 py-2.5 text-sm font-medium text-cream whitespace-nowrap hover:bg-maroon-dark"
+            >
+              Read Latest Articles
+            </a>
+            <a
+              href="/about"
+              class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-hairline bg-white px-5 py-2.5 text-sm font-medium text-ink whitespace-nowrap hover:border-maroon hover:text-maroon"
+            >
+              About This Blog
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="h-56 overflow-hidden rounded-xl border border-hairline bg-limestone sm:h-72 lg:h-full lg:min-h-[260px]">
+            <Image
+              src={heroImage}
+              alt="Traditional brass diya oil lamp with marigold flowers and an open journal in warm morning sunlight"
+              width={960}
+              height={540}
+              loading="eager"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Published Blog Posts Grid -->
+  <section id="articles" class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <div class="flex flex-col justify-between gap-2 border-b border-hairline pb-5 sm:flex-row sm:items-end">
+      <div>
+        <h2 class="font-display text-2xl font-semibold text-ink sm:text-3xl">
+          Latest Articles
+        </h2>
+        <p class="mt-1 text-sm text-stone-muted">
+          Sorted by most recent publication date.
+        </p>
+      </div>
+      <p class="text-sm font-medium text-stone-muted tabular-nums">
+        {posts.length} {posts.length === 1 ? 'article' : 'articles'} published
+      </p>
+    </div>
+
+    {posts.length === 0 ? (
+      <div class="mt-10 rounded-xl border border-hairline bg-white p-10 text-center">
+        <h3 class="font-display text-xl font-semibold text-ink">
+          New articles are arriving soon
+        </h3>
+        <p class="mt-2 text-sm text-stone-muted">
+          Our editorial team is preparing devotional guides and stories. Please check back shortly.
+        </p>
+      </div>
+    ) : (
+      <div class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {posts.map(({ entry, slug, formattedDate, readingTime, excerpt }) => {
+          const coverImage = entry.data.cover ?? fallbackCover;
+          const postUrl = `/blog/${slug}`;
+          return (
+            <article class="group flex flex-col overflow-hidden rounded-xl border border-hairline bg-white transition-colors hover:border-maroon/40">
+              <a
+                href={postUrl}
+                class="block aspect-[16/10] overflow-hidden bg-limestone"
+                tabindex="-1"
+                aria-hidden="true"
+              >
+                <Image
+                  src={coverImage}
+                  alt={entry.data.title}
+                  width={720}
+                  height={450}
+                  class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              </a>
+
+              <div class="flex flex-1 flex-col p-6">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone-muted">
+                  <time datetime={entry.data.date.toISOString().slice(0, 10)}>
+                    {formattedDate}
+                  </time>
+                  {entry.data.author && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span>{entry.data.author}</span>
+                    </>
+                  )}
+                  <span aria-hidden="true">·</span>
+                  <span>{readingTime}</span>
+                </div>
+
+                <h3 class="mt-2.5 font-display text-xl font-semibold leading-snug text-ink">
+                  <a
+                    href={postUrl}
+                    class="hover:text-maroon"
+                  >
+                    {entry.data.title}
+                  </a>
+                </h3>
+
+                <p class="mt-3 flex-1 text-sm leading-relaxed text-stone-muted">
+                  {excerpt}
+                </p>
+
+                <div class="mt-5 pt-4 border-t border-hairline/70">
+                  <a
+                    href={postUrl}
+                    class="inline-flex items-center text-sm font-semibold text-maroon hover:text-saffron"
+                  >
+                    Read Full Article &rarr;
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    )}
+  </section>
+</BaseLayout>

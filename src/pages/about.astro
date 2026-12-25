@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import sanctumImage from '../assets/images/about_editorial_sanctum_1798197879463.jpg';
+import { CONTACT_EMAIL, SITE_TITLE, SITE_URL } from '../utils/blog';
+
+const canonicalURL = `${SITE_URL}/about`;
+const pageDescription =
+  'Learn about Shree Maa Durga Blog, our editorial mission, and our commitment to sharing authentic devotional stories, Navratri traditions, and spiritual reflections.';
+---
+
+<BaseLayout
+  title={`About Us — ${SITE_TITLE}`}
+  description={pageDescription}
+  canonicalURL={canonicalURL}
+  image={sanctumImage}
+  type="website"
+>
+  <section class="border-b border-hairline bg-limestone/45 py-12 sm:py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-semibold tracking-wider text-saffron uppercase">
+        About Our Publication
+      </p>
+      <h1 class="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+        Preserving Devotion, Wisdom &amp; Cultural Heritage
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-stone-muted sm:text-lg">
+        {SITE_TITLE} is an independent spiritual and cultural journal dedicated to Maa Durga devotion, sacred Indian festivals, and practical daily reflections.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <figure class="mb-10 overflow-hidden rounded-xl border border-hairline bg-limestone">
+      <Image
+        src={sanctumImage}
+        alt="Carved stone temple courtyard pillars illuminated by warm golden morning sunlight"
+        width={1080}
+        loading="eager"
+        class="h-auto max-h-[440px] w-full object-cover"
+      />
+    </figure>
+
+    <div class="article-prose">
+      <h2>Our Mission</h2>
+      <p>
+        At <strong>{SITE_TITLE}</strong> (<a href={SITE_URL}>blog.shreemaadurga.online</a>), our purpose is to offer a calm, trustworthy, and accessible reading space for devotees, families, and cultural learners. Whether you are observing Navratri, learning the meaning behind a traditional aarti, or seeking quiet spiritual inspiration in everyday life, our articles are written to inform with clarity and respect.
+      </p>
+
+      <h2>What We Publish</h2>
+      <p>
+        Every piece published on this website focuses on meaningful cultural education and devotional depth:
+      </p>
+      <ul>
+        <li>
+          <strong>Maa Durga Bhakti &amp; Navratri Guides:</strong> Accessible explanations of Navadurga traditions, festival significance, fasting customs, and prayer practices.
+        </li>
+        <li>
+          <strong>Aarti, Chalisa &amp; Stotra Reflections:</strong> Clear context and everyday meaning behind timeless hymns and devotional verses.
+        </li>
+        <li>
+          <strong>Bilingual Readability (Hindi &amp; English):</strong> Content crafted in straightforward Hindi, Hinglish, and English so readers across generations can connect effortlessly.
+        </li>
+        <li>
+          <strong>Cultural Stories &amp; Temple Heritage:</strong> Respectful essays exploring sacred traditions, symbols, and community celebrations.
+        </li>
+      </ul>
+
+      <h2>Editorial Standards &amp; Reader Trust</h2>
+      <p>
+        We prioritize original, human-reviewed writing over automated clutter. Every article is formatted for distraction-free reading on both mobile phones and desktop screens, with transparent authorship, publication dates, and honest informational context.
+      </p>
+      <p>
+        If you have suggestions for topics, feedback on existing articles, or correction requests, we welcome your message at{' '}
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or through our{' '}
+        <a href="/contact">Contact page</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
