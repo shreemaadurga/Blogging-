@@ -1,5 +1,5 @@
 ---
-title: ten-mahavidyas-tantric-goddesses-wellness-guide
+title: "10 Mahavidyas: Ancient Tantric Secrets to Overcome Burnout & Fear"
 description: >-
   Discover the 10 Mahavidyas-the Tantric Wisdom Goddesses of Sanatan Dharma.
   Learn how ancient Shakti archetypes heal burnout, anxiety, and ego blocks.
